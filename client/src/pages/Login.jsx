@@ -18,10 +18,17 @@ function Login() {
 
   const handleLogin = async () => {
 
+    if (!formData.email || !formData.password) {
+
+      alert("Please fill all fields");
+      return;
+
+    }
+
     try {
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/login",
+        "https://krishisetu-backend-o2q2.onrender.com/api/auth/login",
         {
           method: "POST",
           headers: {
@@ -54,7 +61,7 @@ function Login() {
 
       console.log(error);
 
-      alert("Login Failed");
+      alert("Server Error");
 
     }
   };
