@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
 
 function Marketplace() {
+  const API =
+    "https://krishisetu-backend-o2q2.onrender.com";
 
   const [products, setProducts] = useState([]);
 
@@ -14,42 +16,32 @@ function Marketplace() {
     "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?q=80&w=1200&auto=format&fit=crop";
 
   const fetchProducts = async () => {
-
     try {
-
       const response = await fetch(
-        "http://localhost:5000/api/products"
+        `${API}/api/products`
       );
 
       const data = await response.json();
 
       if (data.success) {
-
         setProducts(data.products);
-
       }
-
     } catch (error) {
-
       console.log(error);
-
     } finally {
-
       setLoading(false);
-
     }
   };
 
   useEffect(() => {
-
     fetchProducts();
-
   }, []);
 
-  const filteredProducts = products.filter((product) =>
-    product.name
-      ?.toLowerCase()
-      .includes(search.toLowerCase())
+  const filteredProducts = products.filter(
+    (product) =>
+      product.name
+        ?.toLowerCase()
+        .includes(search.toLowerCase())
   );
 
   return (
@@ -110,14 +102,14 @@ function Marketplace() {
               outline: "none",
               fontSize: "16px",
               boxSizing: "border-box",
-              background: "rgba(255,255,255,0.12)",
+              background:
+                "rgba(255,255,255,0.12)",
               color: "white",
             }}
           />
         </div>
 
         {loading ? (
-
           <h2
             style={{
               textAlign: "center",
@@ -126,9 +118,7 @@ function Marketplace() {
           >
             Loading Products...
           </h2>
-
         ) : filteredProducts.length === 0 ? (
-
           <h2
             style={{
               textAlign: "center",
@@ -138,9 +128,7 @@ function Marketplace() {
           >
             No Products Found
           </h2>
-
         ) : (
-
           <div
             style={{
               display: "grid",
@@ -154,24 +142,26 @@ function Marketplace() {
               <div
                 key={product._id}
                 style={{
-                  background: "rgba(255,255,255,0.08)",
+                  background:
+                    "rgba(255,255,255,0.08)",
                   borderRadius: "24px",
                   overflow: "hidden",
                   border:
                     "1px solid rgba(255,255,255,0.08)",
                   backdropFilter: "blur(10px)",
-                  transition: "0.3s",
                   boxShadow:
                     "0 10px 25px rgba(0,0,0,0.25)",
                 }}
               >
                 <img
                   src={
-                    product.image || fallbackImage
+                    product.image ||
+                    fallbackImage
                   }
                   alt={product.name}
                   onError={(e) => {
-                    e.target.src = fallbackImage;
+                    e.target.src =
+                      fallbackImage;
                   }}
                   style={{
                     width: "100%",
@@ -243,7 +233,6 @@ function Marketplace() {
               </div>
             ))}
           </div>
-
         )}
       </div>
     </div>

@@ -4,8 +4,10 @@ import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 
 function Dashboard() {
-
   const navigate = useNavigate();
+
+  const API =
+    "https://krishisetu-backend-o2q2.onrender.com";
 
   const [formData, setFormData] = useState({
     name: "",
@@ -68,15 +70,11 @@ function Dashboard() {
   ];
 
   useEffect(() => {
-
     const token = localStorage.getItem("token");
 
     if (!token) {
-
       navigate("/login");
-
     }
-
   }, []);
 
   const handleChange = (e) => {
@@ -88,9 +86,8 @@ function Dashboard() {
 
   const fetchProducts = async () => {
     try {
-
       const response = await fetch(
-        "http://localhost:5000/api/products"
+        `${API}/api/products`
       );
 
       const data = await response.json();
@@ -98,11 +95,8 @@ function Dashboard() {
       if (data.success) {
         setProducts(data.products);
       }
-
     } catch (error) {
-
       console.log(error);
-
     }
   };
 
@@ -111,32 +105,30 @@ function Dashboard() {
   }, []);
 
   const handleAddProduct = async () => {
-
     if (
       !formData.name ||
       !formData.price ||
       !formData.quantity ||
       !formData.location
     ) {
-
       alert("Please fill all fields");
-
       return;
     }
 
     try {
-
       const response = await fetch(
-        "http://localhost:5000/api/products/add",
+        `${API}/api/products/add`,
         {
           method: "POST",
           headers: {
-            "Content-Type": "application/json",
+            "Content-Type":
+              "application/json",
           },
           body: JSON.stringify({
             ...formData,
             image:
-              formData.image.trim() || fallbackImage,
+              formData.image.trim() ||
+              fallbackImage,
           }),
         }
       );
@@ -144,7 +136,6 @@ function Dashboard() {
       const data = await response.json();
 
       if (data.success) {
-
         alert("Product Added Successfully");
 
         fetchProducts();
@@ -156,28 +147,20 @@ function Dashboard() {
           location: "",
           image: "",
         });
-
       } else {
-
         alert(data.message);
-
       }
-
     } catch (error) {
-
       console.log(error);
 
       alert("Failed To Add Product");
-
     }
   };
 
   const handleDelete = async (id) => {
-
     try {
-
       const response = await fetch(
-        `http://localhost:5000/api/products/delete/${id}`,
+        `${API}/api/products/delete/${id}`,
         {
           method: "DELETE",
         }
@@ -186,26 +169,18 @@ function Dashboard() {
       const data = await response.json();
 
       if (data.success) {
-
         fetchProducts();
-
       }
-
     } catch (error) {
-
       console.log(error);
-
     }
   };
 
   const handleAddDemoProducts = async () => {
-
     try {
-
       for (const product of demoProducts) {
-
         await fetch(
-          "http://localhost:5000/api/products/add",
+          `${API}/api/products/add`,
           {
             method: "POST",
             headers: {
@@ -220,11 +195,8 @@ function Dashboard() {
       fetchProducts();
 
       alert("5 Demo Products Added");
-
     } catch (error) {
-
       console.log(error);
-
     }
   };
 
@@ -284,7 +256,8 @@ function Dashboard() {
         <div
           style={{
             marginTop: "40px",
-            background: "rgba(255,255,255,0.08)",
+            background:
+              "rgba(255,255,255,0.08)",
             padding: "30px",
             borderRadius: "24px",
             maxWidth: "550px",
@@ -333,7 +306,7 @@ function Dashboard() {
           <input
             type="text"
             name="image"
-            placeholder="Image URL (optional)"
+            placeholder="Image URL"
             value={formData.image}
             onChange={handleChange}
             style={inputStyle}
@@ -385,20 +358,21 @@ function Dashboard() {
               <div
                 key={product._id}
                 style={{
-                  background: "rgba(255,255,255,0.08)",
+                  background:
+                    "rgba(255,255,255,0.08)",
                   padding: "20px",
                   borderRadius: "22px",
-                  border:
-                    "1px solid rgba(255,255,255,0.08)",
                 }}
               >
                 <img
                   src={
-                    product.image || fallbackImage
+                    product.image ||
+                    fallbackImage
                   }
                   alt={product.name}
                   onError={(e) => {
-                    e.target.src = fallbackImage;
+                    e.target.src =
+                      fallbackImage;
                   }}
                   style={{
                     width: "100%",
@@ -411,19 +385,25 @@ function Dashboard() {
 
                 <h2>{product.name}</h2>
 
-                <p>💰 Price: ₹{product.price}</p>
-
                 <p>
-                  📦 Quantity: {product.quantity}
+                  💰 Price: ₹{product.price}
                 </p>
 
                 <p>
-                  📍 Location: {product.location}
+                  📦 Quantity:{" "}
+                  {product.quantity}
+                </p>
+
+                <p>
+                  📍 Location:{" "}
+                  {product.location}
                 </p>
 
                 <button
                   onClick={() =>
-                    handleDelete(product._id)
+                    handleDelete(
+                      product._id
+                    )
                   }
                   style={{
                     width: "100%",
@@ -456,7 +436,8 @@ const inputStyle = {
   border: "none",
   outline: "none",
   boxSizing: "border-box",
-  background: "rgba(255,255,255,0.12)",
+  background:
+    "rgba(255,255,255,0.12)",
   color: "white",
   fontSize: "15px",
 };
